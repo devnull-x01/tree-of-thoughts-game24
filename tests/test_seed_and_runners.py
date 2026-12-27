@@ -1,3 +1,5 @@
+"""Integration checks for solver seeds, runner parsers, and output records."""
+
 from __future__ import annotations
 
 import importlib
@@ -83,7 +85,7 @@ def test_solvers_accept_seed_without_forcing_client_creation() -> None:
     assert cot_a.solved is True
     assert cot_b.solved is True
 
-    def fake_tot_generate(_client: object, _model_id: str, prompt: str) -> MagicMock:
+    def fake_tot_response(_client: object, _model_id: str, prompt: str) -> MagicMock:
         if "Propose candidate next steps" in prompt:
             # Initial state is sorted to [1, 3, 6, 8].
             if "[1, 3, 6, 8]" in prompt:
@@ -100,7 +102,7 @@ def test_solvers_accept_seed_without_forcing_client_creation() -> None:
 
     with (
         patch("src.tot_solver.create_model_client") as mock_tot_client,
-        patch("src.tot_solver.generate_text", side_effect=fake_tot_generate),
+        patch("src.tot_solver.generate_text", side_effect=fake_tot_response),
     ):
         tot_a = solve_tot([8, 6, 3, 1], seed=42, client=fake_client, model_id="m")
         tot_b = solve_tot([8, 6, 3, 1], seed=99, client=fake_client, model_id="m")
