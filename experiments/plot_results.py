@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 def bar_chart(labels: list[str], values: list[float | None], title: str) -> str:
+    """Build a simple comparison chart as an original SVG."""
     width, height = 720, 420
     margin = 60
     chart_height = height - 2 * margin
@@ -59,13 +60,13 @@ def main() -> None:
     with source.open("r", encoding="utf-8") as handle:
         payload = json.load(handle)
 
-    cot_seed = next(
+    cot_seed_42 = next(
         (item for item in payload["cot"].get("observed_seeds", []) if item.get("seed") == 42),
         None,
     )
     labels = ["CoT seed 42", "ToT BFS b=5"]
     values = [
-        cot_seed.get("success_rate") if cot_seed else None,
+        cot_seed_42.get("success_rate") if cot_seed_42 else None,
         payload["tot_bfs_b5"].get("mean_success_rate"),
     ]
     destination = Path(args.output)
