@@ -1,5 +1,3 @@
-"""Shared benchmark loading, reproducibility, and result helpers."""
-
 from __future__ import annotations
 
 import csv
