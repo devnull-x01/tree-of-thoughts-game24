@@ -1,0 +1,16 @@
+condition,planned_problems,completed_responses,successes,status
+CoT seed 42,100,99,74,partial_api_limit
+CoT seed 1234,100,100,69,complete
+CoT seed 2026,100,0,,api_limit_before_first_response
+ToT-BFS breadth 5 seed 42,100,0,,api_limit_before_first_completed_problem
+ToT-BFS breadth 5 seed 1234,100,0,,not_attempted_quota_limit
+ToT-BFS breadth 5 seed 2026,100,0,,not_attempted_quota_limit
+ToT ablation breadth 1 seed 42,100,0,,not_attempted_quota_limit
+ToT ablation breadth 1 seed 1234,100,0,,not_attempted_quota_limit
+ToT ablation breadth 1 seed 2026,100,0,,not_attempted_quota_limit
+ToT ablation breadth 3 seed 42,100,0,,not_attempted_quota_limit
+ToT ablation breadth 3 seed 1234,100,0,,not_attempted_quota_limit
+ToT ablation breadth 3 seed 2026,100,0,,not_attempted_quota_limit
+ToT ablation breadth 5 seed 42,100,0,,not_attempted_quota_limit
+ToT ablation breadth 5 seed 1234,100,0,,not_attempted_quota_limit
+ToT ablation breadth 5 seed 2026,100,0,,not_attempted_quota_limit

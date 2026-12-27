@@ -4,7 +4,7 @@ Research reproduction project comparing a Chain-of-Thought (CoT) baseline with T
 
 ## Project status
 
-Both solver implementations, exact arithmetic validation, experiment runners, benchmark tooling, and report website are present. No measured model results are included. Live runs need a working Groq API key and model access; API availability and quota are account-specific.
+Both solver implementations, exact arithmetic validation, experiment runners, benchmark tooling, and report website are present. The current evidence is partial: CoT has 99 completed responses for seed 42 and 100 for seed 1234; seed 2026 has no completed responses. The ToT breadth-5 attempt and remaining runs were blocked by Groq quota limits, so no CoT-vs-ToT performance comparison is available. Live runs need a working Groq API key and model access; API availability and quota are account-specific.
 
 ## Setup
 
@@ -46,7 +46,7 @@ py -m experiments.run_ablation --seed 42 --seed 1234 --seed 2026
 py -m experiments.plot_results --comparison results/comparison.json
 ```
 
-Seeds control Python-level randomness. The current model client does not pass a seed to the provider, so repeated model outputs are not guaranteed to be deterministic. Results are written under `results/` only after actual API calls.
+Seeds control Python-level randomness. The current model client does not pass a seed to the provider, so repeated model outputs are not guaranteed to be deterministic. Results are written under `results/` only after actual API calls. The default output paths replace existing result files; use `--output` or `--output-dir` to preserve saved runs.
 
 ## Layout
 

@@ -1,0 +1,11 @@
+flowchart LR
+  Benchmark --> Load[Load/normalize]
+  Load --> Prompt[CoT or ToT prompt]
+  Prompt --> API[Groq]
+  API --> Response[Text + usage]
+  Response --> Parse[Extract expression or parse equation]
+  Parse --> State[Exact state and expression]
+  State --> Validate[Independent validation]
+  Validate --> Rows[Per-problem JSON rows]
+  Rows --> Metrics[Metrics and CSV]
+  Metrics --> Charts[SVG charts and report draft]

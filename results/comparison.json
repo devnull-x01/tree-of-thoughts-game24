@@ -1,38 +1,44 @@
 {
-  "api_limit_note": "Groq rate or quota limit reached (HTTP 429). Check account limits.",
+  "api_limit_note": "Free Groq quota was reached before the first completed ToT-BFS breadth-5 problem; no ToT outcome is measured.",
   "benchmark": "data/game24_901_1000.json",
   "cot": {
-    "api_errors": [
-      "Groq rate or quota limit reached (HTTP 429). Check account limits.",
-      "Groq rate or quota limit reached (HTTP 429). Check account limits.",
-      "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    "seed_rates": [
+      74.74747474747475,
+      69.0
     ],
-    "attempted_problem_count": 99,
-    "attempted_seeds": [
-      42
-    ],
-    "benchmark_problem_count": 300,
-    "completion_tokens": 119330,
-    "estimated_cost_usd": 0.08880805,
-    "mean_success_rate": 74.74747474747475,
     "observed_seeds": [
       {
-        "attempted": 99,
         "seed": 42,
+        "attempted": 99,
         "success_rate": 74.74747474747475
+      },
+      {
+        "seed": 1234,
+        "attempted": 100,
+        "success_rate": 69.0
       }
+    ],
+    "mean_success_rate": 71.87373737373738,
+    "std_success_rate": 2.8737373737373773,
+    "benchmark_problem_count": 300,
+    "attempted_problem_count": 199,
+    "prompt_tokens": 24875,
+    "completion_tokens": 226761,
+    "estimated_cost_usd": 0.16920906,
+    "api_errors": [
+      "Groq rate or quota limit reached (HTTP 429). Check account limits.",
+      "Groq rate or quota limit reached (HTTP 429). Check account limits."
     ],
     "planned_seeds": [
       42,
       1234,
       2026
     ],
-    "prompt_tokens": 12375,
-    "seed_rates": [
-      74.74747474747475
+    "attempted_seeds": [
+      42,
+      1234
     ],
-    "status": "partial_api_limit",
-    "std_success_rate": 0.0
+    "status": "partial_api_limit"
   },
   "metadata": {
     "benchmark_path": "data\\game24_901_1000.json",
@@ -59,16 +65,26 @@
     2026
   ],
   "tot_bfs_b5": {
-    "api_errors": [],
+    "seed_rates": [],
+    "observed_seeds": [],
+    "mean_success_rate": null,
+    "std_success_rate": null,
+    "benchmark_problem_count": 100,
     "attempted_problem_count": 0,
-    "benchmark_problem_count": 0,
+    "prompt_tokens": 0,
     "completion_tokens": 0,
     "estimated_cost_usd": 0.0,
-    "mean_success_rate": null,
-    "observed_seeds": [],
-    "prompt_tokens": 0,
-    "seed_rates": [],
-    "status": "not_run_api_limit",
-    "std_success_rate": null
+    "api_errors": [
+      "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    ],
+    "planned_seeds": [
+      42,
+      1234,
+      2026
+    ],
+    "attempted_seeds": [
+      42
+    ],
+    "status": "api_limit_before_first_completed_problem"
   }
 }

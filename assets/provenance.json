@@ -1,0 +1,20 @@
+{
+  "benchmark_sha256": "d5dd724754c4a700d34fc6989b92ee7a651f7d921cf0495b352e10c31aa47090",
+  "generated_utc": "2026-12-27T11:55:40.834175+00:00",
+  "generator": "assets/build_assets.py",
+  "inputs": {
+    "assets/build_assets.py": "db9a33a36e98fd67a33a2879fe4cc3a50d100e97497405d459ad12f0fc4dabd0",
+    "assets/oracle.py": "d8469a20e613c0ff34b76677a73d2bec1cb04e701da6ffc07087cae3ecc2ddab",
+    "assets/test-results.xml": "056b6bd6299d71eafb7320ae2d2a383fc302d09d4627d3d5481f46737de1099b",
+    "assets/test_oracle.py": "3e5cc3c3dff4f9eb9f36182e9115993cdf14a5357346f9c652c7c99d6b5114dc",
+    "data/game24_901_1000.json": "d5dd724754c4a700d34fc6989b92ee7a651f7d921cf0495b352e10c31aa47090",
+    "results/ablation.json": "db06fe4d6ba63f330d26b80c83886eb0ea89e89de3b42f120a72480cb8472059",
+    "results/comparison.json": "15f0d7555ee1a09586ccd9ade91f61b48f7474ff67abb54b9667c2bddc6d453a",
+    "results/cot.json": "e1356f99df46a3b13c3c02d18b133074906d6776f0eeec53354aed4fff331d2d",
+    "results/tot.json": "4f9e27219c959ca61a12b08899b97ab81aeca77cb00feb98a9978ee5b254b3ed"
+  },
+  "network_calls_made_by_generator": false,
+  "python": "3.14.2 (main, Oct 28 2026, 19:03:49) [GCC 13.3.0]",
+  "revalidation": "All observed CoT expressions checked with src.evaluator.evaluate_attempt.",
+  "test_record": "assets/test-results.xml"
+}

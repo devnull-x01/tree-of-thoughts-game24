@@ -1,0 +1,9 @@
+flowchart LR
+  U[Researcher] --> CLI[Experiment CLI]
+  CLI --> SOLVER[CoT and ToT-BFS solver package]
+  SOLVER --> LLM[Groq client]
+  LLM <--> API[Groq API]
+  SOLVER --> V[Exact validator and evaluator]
+  CLI --> D[Benchmark JSON or CSV]
+  V --> O[Experiment JSON]
+  O --> P[Static report and SVG charts]
