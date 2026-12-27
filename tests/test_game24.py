@@ -6,6 +6,7 @@ from src.game24 import validate_expression
 
 
 class Game24ValidationTests(unittest.TestCase):
+    """Check exact arithmetic and independent expression validation."""
     def test_valid_operations_and_division(self):
         self.assertTrue(validate_expression("(10 - 4) * (13 - 9)", [4, 9, 10, 13]).valid)
         self.assertTrue(validate_expression("8 / (3 - 8 / 3)", [3, 3, 8, 8]).valid)
@@ -28,14 +29,14 @@ class Game24ValidationTests(unittest.TestCase):
         result = validate_expression("(1 / 3) * 72", [1, 3, 72, 1])
         self.assertEqual(result.value, Fraction(24))
 
-    def test_rejects_floats_and_unsupported_operators(self):
+    def test_rejects_decimal_numbers_and_unsupported_operators(self):
         self.assertEqual(validate_expression("24.0", [24], 24).reason, "invalid_expression")
         self.assertEqual(validate_expression("2 ** 10", [2, 10, 3, 4], 24).reason, "invalid_expression")
 
     def test_rejects_non_string_expression(self):
         self.assertEqual(validate_expression(None, [1, 2, 3, 4]).reason, "invalid_expression")
 
-    def test_repeated_numbers_must_match_exactly(self):
+    def test_repeated_operands_must_match_exactly(self):
         self.assertTrue(validate_expression("8 / (3 - 8 / 3)", [3, 3, 8, 8]).valid)
         self.assertEqual(
             validate_expression("8 / (3 - 8 / 3)", [3, 8, 8, 8]).reason,
