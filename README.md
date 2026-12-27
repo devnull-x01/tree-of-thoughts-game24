@@ -1,6 +1,6 @@
 # Game of 24: Chain-of-Thought vs. Tree-of-Thoughts
 
-This repository implements and evaluates Chain-of-Thought (CoT) and breadth-limited Tree-of-Thoughts (ToT-BFS) approaches to Game of 24. The work is an implementation-and-reproduction study based on Yao et al. (2023), not a claim that the paper's published numbers have been reproduced locally.
+This repository implements Chain-of-Thought (CoT) and breadth-limited Tree-of-Thoughts (ToT-BFS) approaches to Game of 24, then compares what was actually measured. It is a research implementation based on Yao et al. (2023), not a claim that the paper's published results were reproduced locally.
 
 ## Research question
 
@@ -14,7 +14,7 @@ Can breadth-limited search over intermediate arithmetic states improve independe
 - ToT-BFS breadth 5: no completed problems; live attempt stopped at HTTP 429 before the first completed response.
 - Breadth ablation 1/3/5: implemented, but not empirically completed.
 
-These are partial observations. They must not be interpreted as a controlled CoT-versus-ToT result.
+These observations are incomplete. They should not be read as a controlled CoT-versus-ToT comparison.
 
 ## Architecture
 
@@ -95,7 +95,7 @@ python -m experiments.build_benchmark
 
 ## Report
 
-Open `report/index.html` directly. The HTML is print-styled for browser PDF export. The report distinguishes implementation status, deterministic feasibility, partial measured observations, and unmeasured experiments.
+Open `report/index.html` directly. The HTML includes print styles for browser PDF export and clearly separates implementation status, exact-solver feasibility, measured results, and unexecuted experiments.
 
 ## Limitations
 
