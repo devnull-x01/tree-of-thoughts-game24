@@ -1,7 +1,4 @@
-"""Independent classification of final Game of 24 attempts."""
-
 from __future__ import annotations
-
 from dataclasses import dataclass
 from enum import Enum
 from fractions import Fraction
@@ -12,7 +9,7 @@ from .game24 import validate_expression
 
 
 class AttemptStatus(str, Enum):
-    """The possible outcomes of a model-generated final attempt."""
+    """The possible outcomes"""
 
     VALID = "valid"
     INVALID_EXPRESSION = "invalid_expression"
