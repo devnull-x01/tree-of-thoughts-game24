@@ -23,6 +23,25 @@ class LLMRequestError(RuntimeError):
     """Safe, provider-neutral wrapper for a failed model request."""
 
 
+def _groq_error_message(error: GroqError, model_id: str) -> str:
+    """Turn a Groq error into a useful local error message."""
+    status = getattr(getattr(error, "response", None), "status_code", None)
+    if status == 401:
+        return "Groq rejected the API key (HTTP 401). Check GROQ_API_KEY."
+    if status == 403:
+        return "Groq denied access to this model or project (HTTP 403)."
+    if status == 404:
+        return (
+            f"Groq could not find model '{model_id}' (HTTP 404). "
+            "Check MODEL_ID against Groq's supported models."
+        )
+    if status == 429:
+        return "Groq rate or quota limit reached (HTTP 429). Check account limits."
+    if status is not None:
+        return f"Groq request failed with HTTP {status}."
+    return f"Groq connection/request failed: {type(error).__name__}."
+
+
 def create_model_client() -> tuple[Groq, str]:
     """Load local configuration and create a Groq client."""
     load_dotenv()
@@ -56,25 +75,7 @@ def generate_text(
             timeout=timeout_seconds,
         )
     except GroqError as error:
-        status = getattr(getattr(error, "response", None), "status_code", None)
-        if status == 401:
-            message = "Groq rejected the API key (HTTP 401). Check GROQ_API_KEY."
-        elif status == 403:
-            message = "Groq denied access to this model or project (HTTP 403)."
-        elif status == 404:
-            message = (
-                f"Groq could not find model '{model_id}' (HTTP 404). "
-                "Check MODEL_ID against Groq's supported models."
-            )
-        elif status == 429:
-            message = (
-                "Groq rate or quota limit reached (HTTP 429). Check account limits."
-            )
-        elif status is not None:
-            message = f"Groq request failed with HTTP {status}."
-        else:
-            message = f"Groq connection/request failed: {type(error).__name__}."
-        raise LLMRequestError(message) from error
+        raise LLMRequestError(_groq_error_message(error, model_id)) from error
     except (TimeoutError, ConnectionError, OSError) as error:
         raise LLMRequestError(
             f"Groq connection/request failed: {type(error).__name__}."
