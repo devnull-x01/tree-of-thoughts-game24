@@ -23,9 +23,12 @@ class ValidationResult:
 
 def validate_expression(expression: str, numbers: list[int | str], target: int = 24) -> ValidationResult:
     """Check safe arithmetic, exact input-number use, and equality to target."""
+    if not isinstance(expression, str) or not expression.strip():
+        return ValidationResult(False, "invalid_expression")
+
     try:
         tree = ast.parse(expression, mode="eval")
-    except (SyntaxError, ValueError):
+    except (SyntaxError, ValueError, TypeError):
         return ValidationResult(False, "invalid_expression")
 
     used: list[str] = []

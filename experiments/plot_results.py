@@ -59,9 +59,13 @@ def main() -> None:
     with source.open("r", encoding="utf-8") as handle:
         payload = json.load(handle)
 
-    labels = ["CoT", "ToT BFS b=5"]
+    cot_seed = next(
+        (item for item in payload["cot"].get("observed_seeds", []) if item.get("seed") == 42),
+        None,
+    )
+    labels = ["CoT seed 42", "ToT BFS b=5"]
     values = [
-        payload["cot"].get("mean_success_rate"),
+        cot_seed.get("success_rate") if cot_seed else None,
         payload["tot_bfs_b5"].get("mean_success_rate"),
     ]
     destination = Path(args.output)

@@ -22,6 +22,7 @@
     <header>
       <p>CMP5103 Semester Project</p>
       <h1>Chain-of-Thought vs Tree-of-Thoughts with BFS on Game of 24</h1>
+      <p><strong>Public repository URL:</strong> [insert the public GitHub URL before submission]</p>
       <p>Paper study and reproduction of Yao et al. (2023)</p>
     </header>
 
@@ -91,7 +92,7 @@
 
     <section id="results">
       <h2>4. Results</h2>
-      <p><strong>Experimental status:</strong> partial. CoT seed 42 completed 99 of 100 problems before the provider returned HTTP 429. The independently validated result is 74/99 (74.7%) among attempted problems. Seeds 1234 and 2026 produced no completed attempts after the limit was reached. ToT-BFS and the breadth ablation were not run.</p>
+      <p><strong>Experimental status:</strong> partial. CoT seed 42 completed 99 of 100 problems before the provider returned HTTP 429. The independently validated result is 74/99 (74.7%) among attempted problems. CoT seed 1234 separately completed 69/100. Seed 2026 produced no completed responses. ToT-BFS and the breadth ablation were not completed.</p>
       <figure>
         <img src="assets/comparison.svg" alt="Measured CoT success rate for seed 42; ToT-BFS is unavailable">
         <figcaption>The CoT bar uses 99 attempted problems; ToT-BFS is marked unavailable and has no score.</figcaption>
@@ -99,14 +100,14 @@
       <table>
         <thead><tr><th>Method</th><th>Seed</th><th>Attempted</th><th>Solved</th><th>Success rate</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>CoT</td><td>42</td><td>99/100</td><td>74</td><td>74.7% of attempts</td><td>Partial; stopped at HTTP 429</td></tr>
-          <tr><td>CoT</td><td>1234</td><td>0/100</td><td>?</td><td>?</td><td>Not run; HTTP 429</td></tr>
-          <tr><td>CoT</td><td>2026</td><td>0/100</td><td>?</td><td>?</td><td>Not run; HTTP 429</td></tr>
+          <tr><td>CoT</td><td>42</td><td>99/100</td><td>74</td><td>74.7% of completed responses</td><td>Partial; stopped at HTTP 429</td></tr>
+          <tr><td>CoT</td><td>1234</td><td>100/100</td><td>69</td><td>69.0% of completed responses</td><td>Complete</td></tr>
+          <tr><td>CoT</td><td>2026</td><td>0/100</td><td>0</td><td>Not estimable</td><td>Stopped before a completed response at HTTP 429</td></tr>
           <tr><td>ToT-BFS, breadth 5</td><td>42, 1234, 2026</td><td>0/300</td><td>?</td><td>?</td><td>Not run; API limit reached</td></tr>
           <tr><td>ToT-BFS ablation, breadth 1/3/5</td><td>42, 1234, 2026</td><td>0/900</td><td>?</td><td>?</td><td>Not run; API limit reached</td></tr>
         </tbody>
       </table>
-      <p>The 99 successful API responses used 12,375 prompt tokens and 119,330 completion tokens over 948.62 seconds. Estimated model usage cost is $0.0888, calculated at <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">Groq published GPT-OSS 120B rates</a> of $0.33 per million input tokens and $0.71 per million output tokens; provider billing may differ.</p>
+      <p>The 99 completed API responses used 12,375 prompt tokens and 119,330 completion tokens over 948.62 seconds. Estimated model usage cost is $0.0888, calculated at <a href="https://console.groq.com/docs/model/openai/gpt-oss-120b">Groq published GPT-OSS 120B rates</a> of $0.33 per million input tokens and $0.71 per million output tokens; provider billing may differ.</p>
     </section>
 
     <section id="extension">

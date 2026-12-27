@@ -32,6 +32,9 @@ class Game24ValidationTests(unittest.TestCase):
         self.assertEqual(validate_expression("24.0", [24], 24).reason, "invalid_expression")
         self.assertEqual(validate_expression("2 ** 10", [2, 10, 3, 4], 24).reason, "invalid_expression")
 
+    def test_rejects_non_string_expression(self):
+        self.assertEqual(validate_expression(None, [1, 2, 3, 4]).reason, "invalid_expression")
+
     def test_repeated_numbers_must_match_exactly(self):
         self.assertTrue(validate_expression("8 / (3 - 8 / 3)", [3, 3, 8, 8]).valid)
         self.assertEqual(

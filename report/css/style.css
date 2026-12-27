@@ -36,6 +36,19 @@ th { background: #e8eff4; }
 pre { overflow-x: auto; padding: 1rem; background: #17212b; color: #eef4f8; }
 figure { margin: 1.5rem 0; text-align: center; }
 figure svg, img { max-width: 100%; }
+figcaption { margin-top: 0.5rem; color: #4d5d6c; }
+@media print {
+  @page { margin: 18mm 16mm; }
+  body { background: white; font-size: 10pt; }
+  nav { position: static; border: 0; }
+  nav a { font-size: 9pt; }
+  main { max-width: none; margin: 0; padding: 0; }
+  header { break-after: avoid; }
+  h2 { break-before: page; }
+  h2, h3, figure, table, pre { break-inside: avoid; }
+  table { font-size: 8.5pt; }
+  a { color: inherit; text-decoration: none; }
+}
 @media (max-width: 640px) {
   nav { position: static; }
   main { padding: 1rem; }

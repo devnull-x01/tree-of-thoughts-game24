@@ -5,6 +5,8 @@ import sys
 from dataclasses import asdict
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from src.cot_solver import CoTResult, solve_cot
 from src.llm_client import ModelResponse
 from src.tot_solver import ToTResult, solve_tot
@@ -51,6 +53,15 @@ def _find_runner_parser() -> tuple[str, object] | None:
             if callable(fn):
                 return mod_name, fn
     return None
+
+
+def test_solvers_reject_fractional_and_boolean_numbers() -> None:
+    fake_client = MagicMock(name="groq_client")
+
+    with pytest.raises(ValueError, match="positive integers"):
+        solve_cot([8, 6, 3.5, 1], seed=7, client=fake_client, model_id="m")
+    with pytest.raises(ValueError, match="positive integers"):
+        solve_tot([8, 6, True, 1], seed=7, client=fake_client, model_id="m")
 
 
 def test_solvers_accept_seed_without_forcing_client_creation() -> None:

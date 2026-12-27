@@ -1,61 +1,110 @@
-# Game of 24: Chain-of-Thought vs Tree of Thoughts
+# Game of 24: Chain-of-Thought vs. Tree-of-Thoughts
 
-Research reproduction project comparing a Chain-of-Thought (CoT) baseline with Tree-of-Thoughts breadth-first search (ToT-BFS) on Game of 24, based on Yao et al. (2023).
+This repository implements and evaluates Chain-of-Thought (CoT) and breadth-limited Tree-of-Thoughts (ToT-BFS) approaches to Game of 24. The work is an implementation-and-reproduction study based on Yao et al. (2023), not a claim that the paper's published numbers have been reproduced locally.
 
-## Project status
+## Research question
 
-Both solver implementations, exact arithmetic validation, experiment runners, benchmark tooling, and report website are present. The current evidence is partial: CoT has 99 completed responses for seed 42 and 100 for seed 1234; seed 2026 has no completed responses. The ToT breadth-5 attempt and remaining runs were blocked by Groq quota limits, so no CoT-vs-ToT performance comparison is available. Live runs need a working Groq API key and model access; API availability and quota are account-specific.
+Can breadth-limited search over intermediate arithmetic states improve independent Game of 24 success over a one-response CoT baseline? The repository implements both approaches and independently verifies every final expression using exact rational arithmetic.
 
-## Setup
+## Evidence status
 
-Use Python 3.10 or newer. Install dependencies and configure the Groq client:
+- CoT seed 42: 74 valid solutions from 99 completed responses (74.7% complete-case rate); 99/100 benchmark coverage; interrupted by HTTP 429.
+- CoT seed 1234: 69 valid solutions from 100 completed responses (69.0%).
+- CoT seed 2026: no completed responses.
+- ToT-BFS breadth 5: no completed problems; live attempt stopped at HTTP 429 before the first completed response.
+- Breadth ablation 1/3/5: implemented, but not empirically completed.
 
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-py -m pip install -r requirements.txt
-copy .env.example .env
+These are partial observations. They must not be interpreted as a controlled CoT-versus-ToT result.
+
+## Architecture
+
+- `src/game24.py` parses expressions with Python's AST and verifies exact Fraction values and operand multiplicity.
+- `src/evaluator.py` independently classifies model attempts and derives summary metrics.
+- `src/cot_solver.py` constructs prompts, extracts the final expression, and validates it independently.
+- `src/tot_solver.py` expands exact remaining-number states, requests sampled state ratings, and retains the highest-scoring breadth-limited frontier.
+- `src/llm_client.py` provides the Groq API boundary and normalizes provider failures.
+- `experiments/` contains benchmark, runner, comparison, ablation, and figure generation entry points.
+- `results/` contains preserved raw and aggregate experimental JSON records.
+- `report/` contains the HTML academic report and print styles.
+- `assets/` contains the report evidence bundle, Oracle audit, generated figures, metrics, and provenance.
+
+## Requirements
+
+- Python 3.10 or newer
+- Packages in `requirements.txt`
+
+## Installation
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
 ```
 
-Set `GROQ_API_KEY` and `MODEL_ID` in `.env`. `OPENAI_API_KEY` is accepted as a legacy fallback for the API key variable, but requests still go to Groq. Keep credentials out of version control.
+On Windows, activate with `.venv\Scripts\Activate.ps1` and copy `.env.example` with `Copy-Item`.
 
-## Validation
+## Offline validation
 
-```powershell
-py -m pytest -q
-py -m unittest discover -s tests -v
+No API key is needed for the offline suite:
+
+```bash
+python -m pytest -q
+python assets/build_assets.py
+python experiments/plot_results.py --comparison results/comparison.json --output report/assets/comparison.svg
 ```
+
+The last two commands regenerate evidence and figures from checked-in records only; they do not make model requests.
+
+## API configuration
+
+Live experiments require a Groq API key and model access:
+
+```text
+GROQ_API_KEY=<your-key>
+MODEL_ID=openai/gpt-oss-120b
+TEMPERATURE=0.7
+```
+
+`OPENAI_API_KEY` is retained as a legacy fallback name, but requests are still sent to Groq. Never commit `.env` or credentials.
+
+The Python `seed` only controls local Python random state. The Groq client does not pass a provider seed, so model sampling is not guaranteed to be reproducible.
+
+## Run experiments
+
+All runners default to `data/game24_901_1000.json`.
+
+```bash
+python -m experiments.run_cot --seed 42 --seed 1234 --seed 2026
+python -m experiments.run_tot --breadth 5 --seed 42 --seed 1234 --seed 2026
+python -m experiments.run_comparison --seed 42 --seed 1234 --seed 2026
+python -m experiments.run_ablation --seed 42 --seed 1234 --seed 2026
+```
+
+Use `--output` or `--output-dir` to preserve alternative output files instead of replacing the default JSON record.
 
 ## Benchmark
 
-`data/game24_901_1000.json` is a timestamped snapshot for ranks 901–1000 from 4nums, not a historical frozen copy of the paper dataset. To refresh it:
+`data/game24_901_1000.json` is a timestamped live snapshot of 4nums ranks 901-1000, not a frozen copy of the original paper's dataset. Its source URL and snapshot timestamp are recorded in the file and in generated provenance data.
 
-```powershell
-py -m experiments.build_benchmark
+Refresh it only when deliberately choosing a new snapshot:
+
+```bash
+python -m experiments.build_benchmark
 ```
 
-## Experiments
+## Report
 
-All runners default to `data/game24_901_1000.json`; pass `--benchmark` to select another JSON or CSV benchmark.
+Open `report/index.html` directly. The HTML is print-styled for browser PDF export. The report distinguishes implementation status, deterministic feasibility, partial measured observations, and unmeasured experiments.
 
-```powershell
-py -m experiments.run_cot --seed 42 --seed 1234 --seed 2026
-py -m experiments.run_tot --breadth 5 --seed 42 --seed 1234 --seed 2026
-py -m experiments.run_comparison --seed 42 --seed 1234 --seed 2026
-py -m experiments.run_ablation --seed 42 --seed 1234 --seed 2026
-py -m experiments.plot_results --comparison results/comparison.json
-```
+## Limitations
 
-Seeds control Python-level randomness. The current model client does not pass a seed to the provider, so repeated model outputs are not guaranteed to be deterministic. Results are written under `results/` only after actual API calls. The default output paths replace existing result files; use `--output` or `--output-dir` to preserve saved runs.
+- No live API key was used for this stabilization pass.
+- Provider HTTP 429 responses interrupted historical runs.
+- Seed 42 is missing one benchmark response and uses a saved benchmark hash that differs from the checked-in snapshot.
+- Python seeds do not control provider sampling.
+- The paper's model and benchmark setup are not reproduced exactly.
 
-## Layout
+## Reference
 
-- `src/game24.py`: safe expression evaluation with exact rational arithmetic and exact operand counting.
-- `src/cot_solver.py`: sequential CoT prompt, response extraction, and independent validation.
-- `src/tot_solver.py`: ToT state expansion, sampled state ratings, breadth-limited search, and terminal validation.
-- `src/evaluator.py`: attempt classification and summary metrics.
-- `src/llm_client.py`: Groq API integration.
-- `experiments/`: benchmark, experiment, and plotting commands.
-- `report/`: eight-section project website.
-
-Open `report/index.html` directly or publish the `report/` directory with GitHub Pages.
+Yao, S., Yu, D., Zhao, J., Shafran, I., Griffiths, T. L., Cao, Y., & Narasimhan, K. (2023). *Tree of Thoughts: Deliberate Problem Solving with Large Language Models*. NeurIPS 2023. https://arxiv.org/abs/2305.10601

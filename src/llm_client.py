@@ -74,10 +74,17 @@ def generate_text(
             message = f"Groq request failed with HTTP {status}."
         else:
             message = f"Groq connection/request failed: {type(error).__name__}."
+        raise LLMRequestError(message) from error
+    except (TimeoutError, ConnectionError, OSError) as error:
         raise LLMRequestError(
-            message
+            f"Groq connection/request failed: {type(error).__name__}."
         ) from error
-    content = response.choices[0].message.content or ""
+
+    choices = getattr(response, "choices", None)
+    if not choices:
+        raise LLMRequestError("Groq returned no choices in the model response.")
+
+    content = choices[0].message.content or ""
     usage = response.usage
     return ModelResponse(
         text=content,

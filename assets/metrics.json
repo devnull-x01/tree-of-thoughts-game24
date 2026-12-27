@@ -31,7 +31,7 @@
     "coverage_adjusted_success_upper_bound_percent": 75.0,
     "unattempted": 1
   },
-  "created_utc": "2026-12-27T11:55:40.834175+00:00",
+  "created_utc": "2026-12-27T15:21:20.410051+00:00",
   "denominator_note": "For CoT seed 42, 74/100 is the planned-denominator percentage and 74/99 is the complete-case percentage; response coverage is 99/100. Seed 1234 completed 69/100. The missing seed-42 result is not silently counted as a solver failure.",
   "observed_cot_by_seed": [
     {

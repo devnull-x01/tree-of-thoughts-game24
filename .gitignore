@@ -1,8 +1,20 @@
-﻿__pycache__/
+﻿# Python environments and caches
+__pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
 .test-tmp/
+
+# Local configuration and credentials
 .env
+.env.*
+!.env.example
+
+# IDE/editor state
+.vscode/
+
+# Local temporary output, but keep checked-in research evidence
 results/*.csv
-results/*.json
+*.tmp
+*.log

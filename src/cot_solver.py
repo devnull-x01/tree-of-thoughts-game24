@@ -98,9 +98,24 @@ def _extract_numbers(problem: Any) -> list[int]:
     else:
         raise TypeError(f"Unsupported problem format: {type(problem).__name__}")
 
-    numbers = [int(n) for n in raw_numbers]
-    if len(numbers) != 4:
-        raise ValueError(f"Expected exactly 4 numbers, got {len(numbers)}.")
+    if len(raw_numbers) != 4:
+        raise ValueError(f"Expected exactly 4 numbers, got {len(raw_numbers)}.")
+
+    numbers: list[int] = []
+    for raw_number in raw_numbers:
+        if isinstance(raw_number, bool):
+            raise ValueError("Game of 24 numbers must be positive integers.")
+        try:
+            number = int(raw_number)
+        except (TypeError, ValueError) as error:
+            raise ValueError("Game of 24 numbers must be positive integers.") from error
+        if isinstance(raw_number, float) and not raw_number.is_integer():
+            raise ValueError("Game of 24 numbers must be positive integers.")
+        if isinstance(raw_number, str) and str(number) != raw_number.strip():
+            raise ValueError("Game of 24 numbers must be positive integers.")
+        if number <= 0:
+            raise ValueError("Game of 24 numbers must be positive integers.")
+        numbers.append(number)
     return numbers
 
 

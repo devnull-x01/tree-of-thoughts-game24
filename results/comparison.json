@@ -2,6 +2,8 @@
   "api_limit_note": "Free Groq quota was reached before the first completed ToT-BFS breadth-5 problem; no ToT outcome is measured.",
   "benchmark": "data/game24_901_1000.json",
   "cot": {
+    "cross_seed_summary_is_descriptive": true,
+    "cross_seed_summary_caveat": "Seeds 42 and 1234 use different recorded benchmark hashes; cross-seed mean and SD are descriptive only and are not a replication estimate.",
     "seed_rates": [
       74.74747474747475,
       69.0
