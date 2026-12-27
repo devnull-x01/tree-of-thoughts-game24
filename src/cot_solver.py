@@ -1,14 +1,3 @@
-"""Interfaces, prompt support, and CoT baseline solver for Game of 24.
-
-Implements the left-to-right Chain-of-Thought baseline over src/llm_client.py
-and validates outputs independently via src/evaluator.py.
-
-Limitations:
-- `seed` is accepted for experiment-runner compatibility but is intentionally
-  unused because `generate_text` does not accept a seed parameter; passing
-  `seed` does not make model outputs reproducible.
-"""
-
 from __future__ import annotations
 
 import os
@@ -36,7 +25,7 @@ class CoTResult:
 
 
 def build_cot_prompt(numbers: list[int]) -> str:
-    """Build the CoT prompt requesting step-by-step reasoning and a labeled final line."""
+
     values = " ".join(str(number) for number in numbers)
     return (
         "Use all four numbers exactly once and only +, -, *, or / to make 24. "
@@ -47,7 +36,7 @@ def build_cot_prompt(numbers: list[int]) -> str:
 
 
 def extract_final_expression(text: str) -> str | None:
-    """Extract a marked final expression, including common Markdown emphasis."""
+   
     match = re.search(
         r"(?im)^\s*(?:[-*]\s*)?[*_`]{0,3}\s*final\s+expression"
         r"\s*[*_`]{0,3}\s*[:=]\s*(.+)$",
@@ -72,7 +61,7 @@ def classify_cot_response(
     numbers: list[int],
     elapsed_seconds: float,
 ) -> CoTResult:
-    """Parse and independently validate a response returned by student code."""
+    
     expression = extract_final_expression(response.text)
     evaluation = evaluate_attempt(expression, numbers, target=24)
     return CoTResult(
@@ -88,7 +77,6 @@ def classify_cot_response(
 
 
 def _extract_numbers(problem: Any) -> list[int]:
-    """Normalize a problem object, mapping, or sequence into a 4-int list."""
     if isinstance(problem, dict) and "numbers" in problem:
         raw_numbers: Sequence[Any] = problem["numbers"]
     elif hasattr(problem, "numbers"):
@@ -120,7 +108,6 @@ def _extract_numbers(problem: Any) -> list[int]:
 
 
 def _resolve_model_id(model_id: str | None, default_model_id: str) -> str:
-    """Resolve the model ID from explicit argument, MODEL_ID env var, or client default."""
     resolved = model_id or os.environ.get("MODEL_ID") or default_model_id
     if not resolved:
         raise ValueError("No model_id provided and MODEL_ID environment variable is not set.")
