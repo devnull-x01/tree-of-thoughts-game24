@@ -61,7 +61,7 @@ def classify_cot_response(
     numbers: list[int],
     elapsed_seconds: float,
 ) -> CoTResult:
-    
+    """Extract and independently validate the expression in a model response."""
     expression = extract_final_expression(response.text)
     evaluation = evaluate_attempt(expression, numbers, target=24)
     return CoTResult(
@@ -137,16 +137,10 @@ def solve_cot(
 
     resolved_model_id = _resolve_model_id(model_id, default_model_id)
 
-    # 1. Start timer
     started_at = time.perf_counter()
-
-    # 2. Build CoT prompt
     prompt = build_cot_prompt(numbers)
-
-    # 3. Call LLM client
     response = generate_text(active_client, resolved_model_id, prompt)
 
-    # 4. Measure elapsed time and classify response
     elapsed_seconds = time.perf_counter() - started_at
     return classify_cot_response(
         response=response,
