@@ -1,0 +1,8 @@
+condition,planned_problems,completed_responses,successes,status
+CoT seed 42,100,99,74,partial_api_limit
+CoT seed 1234,100,0,,not_run_api_limit
+CoT seed 2026,100,0,,not_run_api_limit
+"ToT-BFS breadth 5, seed 42",100,0,,not_run_api_limit
+"ToT breadth 1, seed 42",100,0,,not_run_api_limit
+"ToT breadth 3, seed 42",100,0,,not_run_api_limit
+"ToT breadth 5 ablation, seed 42",100,0,,not_run_api_limit

@@ -1,0 +1,13 @@
+flowchart TD
+  Runner[Experiment runners] --> Cot[CoT solver]
+  Runner --> Tot[ToT-BFS solver]
+  Cot --> Client[Groq client]
+  Tot --> Client
+  Tot --> Expand[Proposal parsing and exact state expansion]
+  Expand --> Rate[Sample state ratings]
+  Rate --> Prune[Rank and breadth prune]
+  Prune --> Expand
+  Cot --> Validate[AST/Fraction validator]
+  Tot --> Validate
+  Validate --> Evaluate[Attempt evaluator]
+  Evaluate --> Output[Metrics and result artifacts]

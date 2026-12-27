@@ -1,0 +1,12 @@
+flowchart TD
+  Start[Parse CLI options] --> Load[Load benchmark]
+  Load --> Loop[For each requested puzzle]
+  Loop --> Solve[Call selected solver]
+  Solve --> Provider{Provider request succeeds?}
+  Provider -->|No| RecordError[Record API error; stop this run]
+  Provider -->|Yes| Validate[Validate final expression independently]
+  Validate --> Record[Record result row and usage]
+  Record --> More{More puzzles?}
+  More -->|Yes| Loop
+  More -->|No| Aggregate[Aggregate and write JSON]
+  RecordError --> Aggregate

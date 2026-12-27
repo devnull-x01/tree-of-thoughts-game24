@@ -1,0 +1,7 @@
+flowchart LR
+  R[Researcher] -->|CLI options and local configuration| S[Game of 24 reproduction]
+  B[4nums ranked puzzle source] -->|Optional live benchmark refresh| S
+  S -->|Prompts| G[Groq API]
+  G -->|Model responses and token usage| S
+  S -->|JSON observations, metrics, charts| F[Local report assets]
+  F --> R
