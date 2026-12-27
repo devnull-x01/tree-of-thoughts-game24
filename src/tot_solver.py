@@ -24,7 +24,7 @@ class ToTState:
 
 @dataclass(frozen=True)
 class ToTResult:
-    """Result of a Tree-of-Thoughts BFS run."""
+    """Result of a breadth-limited ToT search run."""
 
     numbers: tuple[int, int, int, int]
     solved: bool
@@ -197,7 +197,12 @@ def expand_tot_state(
     if llm_calls is not None:
         llm_calls.append(1)
     if token_usage is not None:
-        token_usage.append((getattr(response, "prompt_tokens", None), getattr(response, "completion_tokens", None)))
+        token_usage.append(
+            (
+                getattr(response, "prompt_tokens", None),
+                getattr(response, "completion_tokens", None),
+            )
+        )
 
     text = response.text if hasattr(response, "text") else str(response)
     equations = parse_candidate_equations(text)
@@ -367,7 +372,7 @@ def solve_tot(
     eval_samples: int = 3,
     target: float = 24.0,
 ) -> ToTResult:
-    """Breadth-First Search Tree-of-Thoughts solver with exact-value tracking.
+    """Run breadth-limited Tree-of-Thoughts search with exact value tracking.
 
     Note: `seed` is accepted for runner compatibility only; because
     `generate_text()` takes no seed argument, runs are unseeded/repeated
